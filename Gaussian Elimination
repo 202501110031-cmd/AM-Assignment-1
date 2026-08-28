@@ -1,0 +1,67 @@
+import numpy as np
+
+n = int(input("Enter number of equations: "))
+
+
+a = np.zeros((n, n + 1))
+
+
+print("\nEnter the augmented matrix:")
+for i in range(n):
+    for j in range(n + 1):
+        a[i][j] = float(input(f"Enter element [{i+1}][{j+1}]: "))
+
+print("\nOriginal Augmented Matrix:")
+for i in range(n):
+    for j in range(n + 1):
+        print(a[i][j], end="\t")
+    print()
+
+
+for i in range(n):
+
+    
+    if a[i][i] == 0:
+        for k in range(i + 1, n):
+            if a[k][i] != 0:
+                # Swap rows
+                for j in range(n + 1):
+                    temp = a[i][j]
+                    a[i][j] = a[k][j]
+                    a[k][j] = temp
+                break
+
+   
+    pivot = a[i][i]
+
+    for j in range(i, n + 1):
+        a[i][j] = a[i][j] / pivot
+
+    for k in range(i + 1, n):
+        factor = a[k][i]
+
+        for j in range(i, n + 1):
+            a[k][j] = a[k][j] - factor * a[i][j]
+
+
+print("\nUpper Triangular Matrix:")
+for i in range(n):
+    for j in range(n + 1):
+        print(round(a[i][j], 2), end="\t")
+    print()
+
+
+x = np.zeros(n)
+
+for i in range(n - 1, -1, -1):
+    sum_value = 0
+
+    for j in range(i + 1, n):
+        sum_value = sum_value + a[i][j] * x[j]
+
+    x[i] = a[i][n] - sum_value
+
+
+print("\nSolution:")
+for i in range(n):
+    print("x" + str(i + 1) + " =", round(x[i], 4))
