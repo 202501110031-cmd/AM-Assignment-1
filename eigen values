@@ -1,0 +1,80 @@
+import numpy as np
+import math 
+
+matrix = np.array([[4 , 1], [2 , 3]])
+a,b,c,d = matrix[0][0] , matrix[0][1] , matrix[1][0] , matrix[1][1]
+
+trace = a+d
+determinant = a*d - b*c
+
+discriminant = trace**2 - 4*determinant
+
+if discriminant<0:
+    print("complex values ")
+   
+
+sqrt_discriminant = math.sqrt(discriminant)
+
+lambda1 = ((trace) + sqrt_discriminant)/2
+lambda2 = ((trace) - sqrt_discriminant)/2
+
+print("eigenvalues are : ", lambda1 , lambda2)
+
+
+matrix1 = np.array([[matrix[0][0] - lambda1 , matrix[0][1]] ,[matrix[1][0] , matrix[1][1] - lambda1] ])
+print(matrix1)
+
+
+v1 = (-matrix1[0][1]) / (matrix1[0][0])
+v2 = 1
+
+new_vec = np.array([[v1] , [v2]])
+print(new_vec)
+
+matrix2 = np.array([[matrix[0][0] - lambda2 , matrix[0][1]] ,[matrix[1][0] , matrix[1][1] - lambda2] ])
+print(matrix2)
+
+
+c1 = (-matrix2[0][1]) / (matrix2[0][0])
+c2 = 1
+
+new_vec1 = np.array([[c1] , [c2]])
+print(new_vec1)
+
+
+
+p = np.hstack((new_vec, new_vec1))
+print(p)
+
+pdet = p[0][0] * p[1][1] - p[0][1] * p[1][0]
+p_inverse  = np.array([[p[1][1] , -p[0][1]] , [-p[1][0] , p[0][0]]])
+x = p_inverse / pdet
+print(x)
+xy = np.array(
+    [
+        [
+            x[0][0] * matrix[0][0] + x[0][1] * matrix[1][0],
+            x[0][0] * matrix[0][1] + x[0][1] * matrix[1][1],
+        ],
+        [
+            x[1][0] * matrix[0][0] + x[1][1] * matrix[1][0],
+            x[1][0] * matrix[0][1] + x[1][1] * matrix[1][1],
+        ],  
+    ])
+
+print(xy)
+
+yz = np.array(
+    [
+        [
+            xy[0][0] * p[0][0] + xy[0][1] * p[1][0],
+            xy[0][0] * p[0][1] + xy[0][1] * p[1][1],
+        ],
+        [
+            xy[1][0] * p[0][0] + xy[1][1] * p[1][0],
+            xy[1][0] * p[0][1] + xy[1][1] * p[1][1],
+        ],  
+    ]
+)
+
+print(np.round(yz, decimals=2))
